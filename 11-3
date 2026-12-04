@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+class StringFunction {
+public:
+    virtual string apply(string s) = 0;
+    virtual ~StringFunction() {}
+};
+
+string operator|(string s, StringFunction& f) {
+    return f.apply(s);
+}
+
+class Shout : public StringFunction {
+public:
+    string apply(string s) override {
+        for (char& c : s) {
+            c = static_cast<char>(toupper(static_cast<unsigned char>(c)));
+        }
+        return s + "!!!";
+    }
+};
+
+class Ending : public StringFunction {
+    string suffix;
+public:
+    Ending(string s) : suffix(s) {}
+    string apply(string s) override {
+        return s + suffix;
+    }
+};
+
+int main() {
+    string input;
+    cin >> input;
+
+    Ending nya("nya");
+    Shout shout;
+
+    cout << (input | shout | nya) << endl;
+    cout << (input | nya | shout) << endl;
+
+    return 0;
+}
